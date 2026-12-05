@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Nix devshell profile symlinks
+/kata
+/kata-*-link
