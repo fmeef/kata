@@ -3,7 +3,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/25.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-master.url = "github:fmeef/nixpkgs/botan3_android";
+    nixpkgs-master.url = "github:NixOS/nixpkgs/master";
     flake-utils.url = "github:numtide/flake-utils";
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
@@ -61,6 +61,17 @@
           config = {
             allowUnfree = true;
           };
+          overlays = [
+            # Without --os, botan's configure.py targets the build machine's OS,
+            # which fails to compile against bionic (no explicit_bzero).
+            (final: prev: {
+              botan3 = prev.botan3.overrideAttrs (old: {
+                botanConfigureFlags =
+                  old.botanConfigureFlags
+                  ++ prev.lib.optionals prev.stdenv.hostPlatform.isAndroid [ "--os=android" ];
+              });
+            })
+          ];
         };
 
         ndkComposition = droidpkgs.androidenv.composeAndroidPackages sdkargs;

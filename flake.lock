@@ -56,16 +56,16 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1794720826,
-        "narHash": "sha256-ouq5a6UJvLW0QAaqlDqxqNcxqb+LRxrPreBMXKUgBwk=",
-        "owner": "fmeef",
+        "lastModified": 1794719522,
+        "narHash": "sha256-HHXM4NzgWHGh9QrwI8/LLCX/CnlGTI22XKWBj10L6sM=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "196f0e0ead7d1acaff4266db71fc1fe65d570284",
+        "rev": "e6dc6579efe73ab4db1c236825804b2ddd1b2c97",
         "type": "github"
       },
       "original": {
-        "owner": "fmeef",
-        "ref": "botan3_android",
+        "owner": "NixOS",
+        "ref": "master",
         "repo": "nixpkgs",
         "type": "github"
       }
