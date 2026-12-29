@@ -204,7 +204,7 @@
                   LIBRARY_PATH = "${wot_dual.out}/lib";
                   DYLD_LIBRARY_PATH = "${wot_dual.out}/lib";
                   LD_LIBRARY_PATH = "${wot_dual.out}/lib";
-                  NIX_BOTAN_INCLUDE_DIR = "${botan3.dev}/include/botan-3";
+                  NIX_BOTAN_INCLUDE_DIR = "${botan3.dev}/include";
                 }
               else
                 let
@@ -228,7 +228,7 @@
                 {
                   NIX_BOTAN_LIB_DIR = "${botan3.out}/lib";
                   BOTAN_DROID_DIR = "${droidlibs.out}";
-                  NIX_BOTAN_INCLUDE_DIR = "${botan3.dev}/include/botan-3";
+                  NIX_BOTAN_INCLUDE_DIR = "${botan3.dev}/include";
                   LD_LIBRARY_PATH = "${botan3.out}/lib";
                 };
             # myFlutter = unstable.flutter.overrideDerivation (oldAttrs: {

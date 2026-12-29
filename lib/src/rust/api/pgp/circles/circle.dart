@@ -9,7 +9,7 @@ import '../../pgp.dart';
 import '../circles.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `bytes_buf`, `members_reader`, `new_mut`
+// These functions are ignored because they are not marked as `pub`: `blocking_read`, `blocking_write`, `bytes_buf`, `members_reader`, `new_mut`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `CircleInner`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `cmp`, `cmp`, `cmp`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `partial_cmp`, `partial_cmp`, `partial_cmp`
 
@@ -45,9 +45,6 @@ abstract class Circle implements RustOpaqueInterface, CircleLike {
   Future<void> insert({required SqliteDb db});
 
   Future<bool> isMember({required CircleHandle user});
-
-  @override
-  Stream<CircleEntry> iterMembers();
 
   Future<void> toDb({required SqliteDb db});
 

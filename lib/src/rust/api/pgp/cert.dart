@@ -7,11 +7,16 @@ import '../../api.dart';
 import '../../frb_generated.dart';
 import '../pgp.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
-import 'package:freezed_annotation/freezed_annotation.dart' hide protected;
-part 'cert.freezed.dart';
 
-// These functions are ignored because they are not marked as `pub`: `from_bytes`
+// These functions are ignored because they are not marked as `pub`: `blocking_read`, `blocking_write`, `from_bytes`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `clone`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `partial_cmp`
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MaybeCert>>
+abstract class MaybeCert implements RustOpaqueInterface {
+  UserHandle fingerprint();
+
+  List<String>? maybeIds();
+}
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PgpCert>>
 abstract class PgpCert implements RustOpaqueInterface {
@@ -98,22 +103,4 @@ abstract class PgpCertWithIds implements RustOpaqueInterface {
   bool hasPrivate();
 
   String idHex();
-}
-
-@freezed
-sealed class MaybeCert with _$MaybeCert {
-  const MaybeCert._();
-
-  const factory MaybeCert.full({required PgpCertWithIds cert}) = MaybeCert_Full;
-  const factory MaybeCert.fingerprint({required UserHandle fpr}) =
-      MaybeCert_Fingerprint;
-
-  UserHandle fingerprint() =>
-      RustLib.instance.api.crateApiPgpCertMaybeCertFingerprint(that: this);
-
-  static MaybeCert fromCert({required PgpCertWithIds cert}) =>
-      RustLib.instance.api.crateApiPgpCertMaybeCertFromCert(cert: cert);
-
-  List<String>? maybeIds() =>
-      RustLib.instance.api.crateApiPgpCertMaybeCertMaybeIds(that: this);
 }

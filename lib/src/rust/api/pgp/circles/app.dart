@@ -3,6 +3,7 @@
 
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
+import '../../../circles.dart';
 import '../../../frb_generated.dart';
 import '../../db/connection.dart';
 import '../../pgp.dart';
@@ -10,7 +11,7 @@ import '../circles.dart';
 import 'circle.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `as_bytes`, `as_read`, `as_str`, `delete`, `id_hex`, `into_option`, `is_none`, `member_type`, `new_empty`, `option_mut`, `option`, `tag_reader`, `to_read`
+// These functions are ignored because they are not marked as `pub`: `as_bytes`, `as_read`, `as_str`, `blocking_read`, `blocking_write`, `delete`, `id_hex`, `into_option`, `is_none`, `member_type`, `new_empty`, `option_mut`, `option`, `tag_reader`, `to_read`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `AppMember`, `CircleAppInner`, `EMPTY`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `cmp`, `cmp`, `cmp`, `cmp`, `cmp`, `deref`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `hash`, `initialize`, `partial_cmp`, `partial_cmp`, `partial_cmp`, `partial_cmp`, `partial_cmp`
 
@@ -54,9 +55,6 @@ abstract class CircleApp implements RustOpaqueInterface, CircleLike {
   Future<void> insert({required SqliteDb db});
 
   Future<bool> isMember({required CircleHandle user});
-
-  @override
-  Stream<CircleEntry> iterMembers();
 
   Future<void> merge({required CircleApp other});
 
