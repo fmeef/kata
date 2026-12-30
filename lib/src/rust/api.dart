@@ -16,7 +16,6 @@ import 'api/pgp/keys.dart';
 import 'api/pgp/sign.dart';
 import 'api/pgp/wot/network.dart';
 import 'api/ser.dart';
-import 'circles.dart';
 import 'error.dart';
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
@@ -147,6 +146,18 @@ abstract class PgpApp
   Future<void> importCerts({required PgpImport import_});
 
   Future<bool> isStub({required String fingerprint});
+
+  @override
+  Stream<PgpCertWithIds> iterCerts();
+
+  @override
+  Stream<PgpCertWithIds> iterCertsSearch({required String pattern});
+
+  @override
+  Stream<PgpCertWithIds> iterCertsSearchKeyid({required String pattern});
+
+  @override
+  Stream<String> iterFingerprints();
 
   @override
   Future<List<CertSynopsis>> lookupSynopses({required KeyHandle kh});
